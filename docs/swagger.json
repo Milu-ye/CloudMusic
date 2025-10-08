@@ -1,0 +1,1618 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "网易云音乐文档",
+        "title": "cloud_music_api",
+        "contact": {},
+        "license": {
+            "name": "Apache 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+        },
+        "version": "1.0"
+    },
+    "paths": {
+        "/account": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "获取账号信息",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "账号模块"
+                ],
+                "summary": "获取账号信息",
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "更新账号信息",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "账号模块"
+                ],
+                "summary": "更新账号信息 (不包括更新密码)",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "昵称",
+                        "name": "nickname",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "头像",
+                        "name": "avatar",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "性别",
+                        "name": "sex",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "description": "个性签名",
+                        "name": "signature",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/account/changePassword": {
+            "put": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "账号模块"
+                ],
+                "summary": "修改密码",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "原密码",
+                        "name": "oldPassword",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "新密码",
+                        "name": "newPassword",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/account/checkPhone": {
+            "get": {
+                "description": "手机号是否已被注册",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "账号模块"
+                ],
+                "summary": "校验手机号",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "手机号",
+                        "name": "phone",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "400": {
+                        "description": "失败",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/account/login": {
+            "post": {
+                "description": "登录",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "账号模块"
+                ],
+                "summary": "登录",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "手机号",
+                        "name": "phone",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "密码",
+                        "name": "password",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "400": {
+                        "description": "失败",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/account/refresh": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "账号模块"
+                ],
+                "summary": "刷新token",
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/account/register": {
+            "post": {
+                "description": "注册",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "账号模块"
+                ],
+                "summary": "注册",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "昵称",
+                        "name": "nickname",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "手机号",
+                        "name": "phone",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "密码",
+                        "name": "password",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "file",
+                        "description": "头像",
+                        "name": "avatar",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "性别",
+                        "name": "sex",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "个性签名",
+                        "name": "signature",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "400": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/comment/music": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "评论模块"
+                ],
+                "summary": "获取音乐评论",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "音乐id",
+                        "name": "musicId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "最后一条评论Id",
+                        "name": "lastId",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "评论模块"
+                ],
+                "summary": "评论音乐",
+                "parameters": [
+                    {
+                        "description": "评论内容",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/comments_dto.MusicCommentDTO"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "评论模块"
+                ],
+                "summary": "删除音乐评论",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "音乐id",
+                        "name": "musicId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "父评论id",
+                        "name": "parentId",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "评论id",
+                        "name": "commentId",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/music": {
+            "put": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "更新音乐信息",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "音乐id",
+                        "name": "musicId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "音乐名称",
+                        "name": "title",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "音乐文件",
+                        "name": "source",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "歌词LRC文件",
+                        "name": "lyrics",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "array",
+                        "description": "作者",
+                        "name": "author",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "array",
+                        "description": "作者Id",
+                        "name": "authorId",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "歌曲封面",
+                        "name": "cover",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "description": "歌曲描述",
+                        "name": "description",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "400": {
+                        "description": "失败",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "上传音乐信息",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "音乐名称",
+                        "name": "title",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "file",
+                        "description": "音乐文件",
+                        "name": "source",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "file",
+                        "description": "歌词LRC文件",
+                        "name": "lyrics",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "array",
+                        "description": "作者",
+                        "name": "author",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "array",
+                        "description": "作者Id",
+                        "name": "authorId",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "歌曲封面",
+                        "name": "cover",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "歌曲描述",
+                        "name": "description",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "400": {
+                        "description": "失败",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "删除音乐",
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/music/download": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "下载音乐",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "音乐id",
+                        "name": "musicId",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/music/download/v2": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/octet-stream"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "下载音乐(支持断点续传)",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "音乐id",
+                        "name": "musicId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "范围请求头，格式: bytes=0-1023",
+                        "name": "Range",
+                        "in": "header"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/music/list": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "音乐列表",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "音乐id",
+                        "name": "musicId",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "搜索内容",
+                        "name": "content",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "返回大小",
+                        "name": "size",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "400": {
+                        "description": "失败",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/music/monthlyRanking": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "获取周音乐排行榜",
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/music/playlist": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "获取公共的歌单列表",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "每页大小",
+                        "name": "size",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "结尾音乐Id",
+                        "name": "playlistId",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "歌单标题",
+                        "name": "title",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "更新歌单",
+                "parameters": [
+                    {
+                        "type": "number",
+                        "description": "歌单id",
+                        "name": "playlistId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "标题",
+                        "name": "title",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "description": "描述",
+                        "name": "introduction",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "封面",
+                        "name": "cover",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "是否私有",
+                        "name": "isPrivate",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "创建歌单",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "标题",
+                        "name": "title",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "描述",
+                        "name": "introduction",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "file",
+                        "description": "封面",
+                        "name": "cover",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "是否私有",
+                        "name": "isPrivate",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "删除",
+                "parameters": [
+                    {
+                        "description": "歌单id",
+                        "name": "playlistIds",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/music/playlist/account": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "获取用户创建歌单",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "每页大小",
+                        "name": "size",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "结尾音乐Id",
+                        "name": "playlistId",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "歌单标题",
+                        "name": "title",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/music/playlist/detail": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "歌单详情最上方的描述",
+                "parameters": [
+                    {
+                        "type": "number",
+                        "description": "歌单id",
+                        "name": "playlistId",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/music/playlist/favorite": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "获取收藏歌单",
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "收藏歌单",
+                "parameters": [
+                    {
+                        "type": "number",
+                        "description": "歌单id",
+                        "name": "playlistId",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "取消收藏歌单",
+                "parameters": [
+                    {
+                        "type": "number",
+                        "description": "歌单id",
+                        "name": "playlistId",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/music/playlist/songs": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "获取歌单中的音乐",
+                "parameters": [
+                    {
+                        "type": "number",
+                        "description": "歌单id",
+                        "name": "playlistId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "object",
+                        "description": "音乐id",
+                        "name": "musicId",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "分页大小",
+                        "name": "size",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "收藏音乐到歌单",
+                "parameters": [
+                    {
+                        "type": "number",
+                        "description": "歌单id",
+                        "name": "playlistId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "description": "音乐id",
+                        "name": "musicIds",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "删除歌单音乐",
+                "parameters": [
+                    {
+                        "type": "number",
+                        "description": "歌单id",
+                        "name": "playlistId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "description": "音乐id",
+                        "name": "musicIds",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/music/source_lyrics": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "获取音乐歌词和源",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "音乐id",
+                        "name": "musicId",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "400": {
+                        "description": "失败",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/music/weeklyRanking": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "获取周音乐排行榜",
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "500": {
+                        "description": "错误",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        },
+        "/statistic/playComplete": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "音乐模块"
+                ],
+                "summary": "获取音乐歌词和源",
+                "parameters": [
+                    {
+                        "description": "完播率计算对象",
+                        "name": "musicCompleteDTO",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/statistic_dto.MusicCompleteDTO"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    },
+                    "400": {
+                        "description": "失败",
+                        "schema": {
+                            "$ref": "#/definitions/vo.ResponseVO"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "comments_dto.MusicCommentDTO": {
+            "type": "object",
+            "properties": {
+                "content": {
+                    "type": "string"
+                },
+                "linkedId": {
+                    "type": "integer"
+                },
+                "parentID": {
+                    "description": "父评论ID（用于嵌套）",
+                    "type": "string"
+                },
+                "replyToID": {
+                    "description": "回复的评论ID",
+                    "type": "string"
+                },
+                "replyToUser": {
+                    "description": "被回复用户ID",
+                    "type": "integer"
+                },
+                "replyToUserNickname": {
+                    "type": "string"
+                }
+            }
+        },
+        "statistic_dto.MusicCompleteDTO": {
+            "type": "object",
+            "properties": {
+                "account_id": {
+                    "type": "integer"
+                },
+                "duration": {
+                    "type": "integer"
+                },
+                "ip": {
+                    "type": "string"
+                },
+                "is_favorite": {
+                    "type": "boolean"
+                },
+                "music_id": {
+                    "type": "integer"
+                },
+                "play_time": {
+                    "type": "integer"
+                },
+                "timestamp": {
+                    "type": "integer"
+                }
+            }
+        },
+        "vo.ResponseVO": {
+            "type": "object",
+            "properties": {
+                "data": {},
+                "msg": {
+                    "type": "string"
+                },
+                "success": {
+                    "type": "boolean"
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "ApiKeyAuth": {
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
+    }
+}

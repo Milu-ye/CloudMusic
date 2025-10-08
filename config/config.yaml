@@ -1,0 +1,47 @@
+server:
+  name: cloud_music
+  port: 8080
+  profile: dev
+  node_id: 1
+database:
+  host: localhost
+  port: 3306
+  user: root
+  password: 781045306aA
+  db: gorm
+  idle_connections: 10
+  max_connections: 100
+  max_lifetime: 3600 #单位秒
+mongodb:
+  uri: mongodb://192.168.183.128:27017
+  connect_timeout: 5
+  Db: cloud_music
+redis:
+  host: localhost
+  port: 6379
+  db: 2
+log:
+  output: log
+jwt:
+  secret_key: hello
+  expire: 36000
+  refresh_expire: 360000
+kafka:
+  async : true
+  address:
+    - 192.168.183.128:9091
+oss:
+  aliyun:
+    enable: false
+    endpoint: "www"
+    access_key_id: "www"
+    secret_access_key: "www"
+    use_ssl: false
+  minio:
+    enable : true
+    endpoint: 192.168.183.128:9000
+    access_key_id: 58dBDauWgyoTLT7ykSdp
+    secret_access_key: 4WNRTxWaBgnuLyKTK79Ak5MEspzTNj3WIM5UIkgU
+    use_ssl: false
+
+

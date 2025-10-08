@@ -1,0 +1,8 @@
+2025-08-16T16:52:05.322+0800	[34mINFO[0m	info	{"name": "zhangsan", "error": "nihao"}
+2025-08-16T16:52:05.388+0800	[35mDEBUG[0m	debug	{"name": "zhangsan", "error": "nihao"}
+2025-08-16T16:52:05.388+0800	[33mWARN[0m	warn	{"name": "zhangsan", "error": "nihao"}
+2025-08-16T16:52:05.388+0800	[31mERROR[0m	error	{"name": "zhangsan", "error": "nihao"}
+2025-08-16T16:52:19.121+0800	[34mINFO[0m	info	{"name": "zhangsan", "error": "nihao"}
+2025-08-16T16:52:19.190+0800	[35mDEBUG[0m	debug	{"name": "zhangsan", "error": "nihao"}
+2025-08-16T16:52:19.190+0800	[33mWARN[0m	warn	{"name": "zhangsan", "error": "nihao"}
+2025-08-16T16:52:19.190+0800	[31mERROR[0m	error	{"name": "zhangsan", "error": "nihao"}
